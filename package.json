@@ -16,6 +16,7 @@
     "@fontsource/press-start-2p": "^5.3.1",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.95.0",
+    "nodemailer": "^11.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "simple-icons": "^16.41.0"
