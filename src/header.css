@@ -1,0 +1,35 @@
+/* Shared, persistent navbar. Scoped with ids so every page gets the exact same look. */
+.skip{position:absolute;left:12px;top:-60px;background:#39ff6a;color:#001b08;padding:8px 14px;border-radius:8px;z-index:100;font-weight:600}
+.skip:focus{top:10px}
+#site-header,#mnav{--green:#39ff6a;--line:rgba(70,120,255,.28);--text:#e9eeff;--px:'Pixelify Sans','Courier New',monospace;--ui:'Inter',system-ui,sans-serif}
+#site-header,#site-header *,#mnav,#mnav *{box-sizing:border-box}
+#site-header a,#mnav a{color:inherit;text-decoration:none}
+#site-header button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+#site-header{position:sticky;top:0;z-index:50;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,3vw,52px);background:rgba(6,10,26,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);color:var(--text);font-family:var(--ui);line-height:1.5;animation:hdr-in .7s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes hdr-in{from{opacity:0;transform:translateY(-30px)}}
+#site-header .logo2{display:flex;align-items:center;gap:10px;font-family:var(--ui);font-weight:700;font-size:25px;color:var(--green);letter-spacing:-.01em}
+#site-header .logo2 small{font-size:.78em;font-weight:600;color:#e9eeff;margin-left:1px;align-self:flex-end;padding-bottom:1px}
+#site-header .logo2 svg{width:36px;height:24px;transition:transform .4s}
+#site-header .logo2:hover svg{transform:rotate(-8deg) scale(1.1)}
+#site-header nav.main{display:flex;gap:6px}
+#site-header nav.main a{position:relative;padding:24px 18px;font-size:16px;font-weight:500;color:#d6defa;transition:color .2s}
+#site-header nav.main a:hover{color:#39ff6a}
+#site-header nav.main a.on{color:var(--green)}
+#site-header nav.main a::after{content:"";position:absolute;left:-8px;right:-8px;bottom:-1px;height:3px;background:#39ff6a;box-shadow:0 0 14px #39ff6a;transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#site-header nav.main a:hover::after{transform:scaleX(.6)}
+#site-header nav.main a.on::after{transform:scaleX(1)}
+#site-header .btn-outline,#mnav .btn-outline{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border:2px solid var(--green);border-radius:12px;color:#eafff0;font-weight:600;font-size:14px;box-shadow:0 0 18px rgba(57,255,106,.25) inset,0 0 18px rgba(57,255,106,.18);transition:.25s}
+#site-header .btn-outline:hover{background:rgba(57,255,106,.12);box-shadow:0 0 26px rgba(57,255,106,.45)}
+#site-header .btn-outline svg{transition:transform .3s}
+#site-header .btn-outline:hover svg{transform:translate(4px,-4px)}
+#site-header .burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;align-items:center;justify-content:center}
+#site-header .burger span,#site-header .burger span::before,#site-header .burger span::after{display:block;width:20px;height:2px;background:var(--text);content:"";position:relative}
+#site-header .burger span::before{position:absolute;top:-6px}#site-header .burger span::after{position:absolute;top:6px}
+#mnav{display:none;position:fixed;inset:70px 0 auto 0;z-index:49;background:rgba(6,10,26,.97);border-bottom:1px solid var(--line);padding:10px 20px 20px;color:var(--text);font-family:var(--ui)}
+#mnav.open{display:block}
+#mnav a{display:block;padding:14px 4px;border-bottom:1px solid rgba(70,120,255,.14);font-family:var(--px);font-size:20px}
+#mnav a.btn-outline{margin-top:16px;border-bottom:2px solid var(--green);justify-content:center;font-family:var(--ui);font-size:15px;display:flex}
+@media (max-width:920px){#site-header nav.main,#site-header .btn-outline{display:none}#site-header .burger{display:flex}}
+@media (prefers-reduced-motion:reduce){#site-header{animation:none}}
+.tx-ghost,.tx-ghost *{animation:none!important;transition:none!important}
+html{scrollbar-gutter:stable}
