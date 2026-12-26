@@ -568,7 +568,7 @@ nav a:hover{color:var(--g)}nav a:hover::after{transform:scaleX(.6)}nav a.on{colo
       <svg class="rocket" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(45 32 32)"><path d="M28 46h8l-4 17z" fill="#ffc83d"/><path d="M30 46h4l-2 9z" fill="#fff3b0"/><path d="M26 36L15 52l11-4zM38 36l11 16-11-4z" fill="url(#gOrange)"/><path d="M32 3c10 10 10 31 6 43H26C22 34 22 13 32 3z" fill="url(#gCyan)"/><path d="M32 3c4 4 6 8 7 13H25c1-5 3-9 7-13z" fill="url(#gOrange)"/><path d="M32 3c10 10 10 31 6 43h-6z" fill="#0a86b8" opacity=".3"/><circle cx="32" cy="26" r="6" fill="#0b1f5c" stroke="#fff" stroke-width="2.500"/><circle cx="30" cy="24" r="1.800" fill="#8cf3ff"/></g></svg>
       <div><h2 id="h-c">Let's Build Something Amazing Together!</h2><p>Have a project in mind? Feel free to reach out.</p></div>
     </div>
-    <a class="btn-outline" href="mailto:rpurty582@gmail.com?subject=Hello%20Sanjay">Contact Me <span aria-hidden="true">→</span></a>
+    <a class="btn-outline" href="contact.html">Contact Me <span aria-hidden="true">→</span></a>
     <span class="mailnote">Opens your email app · rpurty582@gmail.com</span>
   </section>
 </main>
@@ -579,7 +579,7 @@ nav a:hover{color:var(--g)}nav a:hover::after{transform:scaleX(.6)}nav a.on{colo
     <svg viewBox="0 0 48 34" aria-hidden="true"><path fill="#5b6dff" d="M12 4h24l4 3 5 14 2 8-2 4-4 1-5-4-3-4H15l-3 4-5 4-4-1-2-4 2-8 5-14z"/><path fill="#0a1033" d="M11 12h3v-3h3v3h3v3h-3v3h-3v-3h-3zM33 11h3v3h-3zM38 15h3v3h-3zM28 15h3v3h-3zM33 19h3v3h-3z"/></svg>
     <span>SANJAY</span><span class="sub">BCA 2027 | Full-Stack &amp; Flutter Developer</span>
   </div>
-  <nav aria-label="Footer"><a href="index.html#home">Home</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="projects.html">Projects</a><a href="index.html#contact">Contact</a></nav>
+  <nav aria-label="Footer"><a href="index.html#home">Home</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav>
   <div class="soc">
     <a href="https://github.com/sanjay-purty" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path id="gh"/></svg></a>
     <a href="https://linkedin.com/in/sanjay-purty05" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
@@ -983,7 +983,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 root.querySelectorAll('.hs b').forEach(b=>{const n=+b.dataset.n;let s=null;const f=t=>{s=s||t;const k=Math.min(1,(t-s-600)/1100);b.textContent=Math.round(n*(k<0?0:1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
 apply();document.fonts.ready.then(moveInd);addEventListener('resize',moveInd);setTimeout(moveInd,300);
 
-root.querySelectorAll('.cta').forEach(b=>b.addEventListener('click',()=>{location.href='index.html#contact'}));
+root.querySelectorAll('.cta').forEach(b=>b.addEventListener('click',()=>{location.href='contact.html'}));
 })();</script><script type="module" src="/src/main.js"></script>
 </body>
 </html>
