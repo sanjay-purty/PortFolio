@@ -48,7 +48,7 @@ svg#lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 @keyframes float{0%,100%{translate:0 -3px}50%{translate:0 4px}}
 .cat{--col:var(--c);font:700 1.95cqw Pixelify Sans,monospace;letter-spacing:.12em;color:#fff;background:#07142a;border:2px solid var(--col);border-radius:12px;padding:.55cqw 1.7cqw;box-shadow:0 0 20px color-mix(in srgb,var(--col) 55%,transparent),inset 0 0 14px color-mix(in srgb,var(--col) 25%,transparent);cursor:pointer;transition:.25s;text-transform:uppercase;display:block}
 .cat:hover,.node.sel .cat{transform:scale(1.12);box-shadow:0 0 36px var(--col),inset 0 0 18px color-mix(in srgb,var(--col) 45%,transparent);background:#0a2038}
-.leaf{width:14.2cqw}
+.leaf{width:15.8cqw}
 .lc{display:flex;align-items:center;gap:.9cqw;padding:.7cqw .9cqw;border-radius:.9cqw;background:linear-gradient(180deg,#0d2342,#091a33);border:1.5px solid rgba(34,211,238,.5);box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s,background .25s;text-align:left;width:100%;white-space:nowrap}
 .lc svg{width:2.5cqw;height:2.5cqw;flex:none}
 .lc b{display:block;font:600 1.4cqw Inter;color:#fff}
