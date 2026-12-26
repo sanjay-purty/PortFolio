@@ -144,7 +144,7 @@ main{padding:18px clamp(12px,2vw,32px) 8px;display:grid;gap:18px}
 .proj:nth-child(2n) svg.ico{animation-delay:-1.3s}.proj:nth-child(3n) svg.ico{animation-delay:-2.4s}
 .proj:hover svg.ico{animation-duration:1.6s}
 @keyframes float{50%{transform:translateY(-5px)}}
-.proj h3{font-size:15.5px;font-weight:600;line-height:1.25;min-height:2.5em;display:flex;align-items:center}
+.proj h3{font-family:'Press Start 2P',monospace;font-synthesis:none;font-size:11px;font-weight:400;line-height:1.25;min-height:2.5em;display:flex;align-items:center}
 .proj small{color:var(--muted);font-size:12px;min-height:2.6em}
 .proj .vp{margin-top:6px;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:1px solid rgba(255,255,255,.35);border-radius:8px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.04)}
 .proj:hover .vp{border-color:var(--green);color:var(--green)}
@@ -258,7 +258,7 @@ main{padding:18px clamp(12px,2vw,32px) 8px;display:grid;gap:18px}
 .pimg svg.scene{width:100%;height:100%;display:block}
 .scene .fl{animation:float 4.5s ease-in-out infinite}
 .pimg svg.ico{width:112px;height:112px;overflow:visible;filter:drop-shadow(0 8px 14px color-mix(in srgb,var(--cc) 50%,transparent));animation:float 4s ease-in-out infinite}
-.pcard h3{font-size:22px;font-weight:600}
+.pcard h3{font-family:'Press Start 2P',monospace;font-synthesis:none;font-size:14px;font-weight:400;line-height:1.4}
 .pcard .psub{color:#b3bfe6;font-size:14.5px;margin-bottom:8px}
 .pcard .pdesc{color:#d4dcf6;font-size:14px;line-height:1.55;flex:1}
 .ptags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}
@@ -280,7 +280,7 @@ footer nav{display:flex;gap:26px}footer nav a:hover{color:var(--green)}
 /* ================= MODAL ================= */
 dialog{margin:auto;width:min(560px,calc(100vw - 28px));max-height:calc(100vh - 40px);overflow:auto;background:linear-gradient(180deg,#0d1640,#080d28);color:var(--text);border:2px solid var(--green);border-radius:16px;padding:26px;box-shadow:0 0 40px rgba(57,255,106,.25)}
 dialog::backdrop{background:rgba(2,4,14,.78);backdrop-filter:blur(4px)}
-dialog h3{font-family:var(--px);font-size:28px;font-weight:700;padding-right:36px}
+dialog h3{font-family:'Press Start 2P',monospace;font-synthesis:none;line-height:1.4;font-size:18px;font-weight:400;padding-right:36px}
 dialog .kind{color:var(--cyan);font-family:var(--mono);font-size:14px;margin:4px 0 14px}
 dialog ul{margin:14px 0 14px 18px;display:grid;gap:7px;color:#d4dcf6;font-size:15px}
 dialog .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
@@ -452,7 +452,7 @@ nav a:hover{color:var(--g)}nav a:hover::after{transform:scaleX(.6)}nav a.on{colo
 @keyframes ping{75%,100%{scale:3;opacity:0}}
 .p.feat .live{display:flex}
 .info{display:flex;flex-direction:column;flex:1;padding:18px 6px 0}
-.info h3{font:600 24px PJInter;letter-spacing:-.01em}
+.info h3{font:400 16px 'Press Start 2P',monospace;line-height:1.4;letter-spacing:0;font-synthesis:none}
 .sub{color:var(--c);font-size:15px;margin-top:3px}
 .p[data-t=web] .sub{color:#7fb0ff}.p[data-t=network] .sub{color:#b9a5ff}
 .desc{color:#c3d0ec;font-size:15px;line-height:1.5;margin:12px 0 14px}
@@ -476,7 +476,7 @@ nav a:hover{color:var(--g)}nav a:hover::after{transform:scaleX(.6)}nav a.on{colo
 .grid.all .p.feat .shot::before{content:"";position:absolute;width:330px;height:330px;max-width:90%;aspect-ratio:1;border-radius:50%;border:1px dashed rgba(34,211,238,.35);animation:spin 26s linear infinite}
 @keyframes spin{to{rotate:360deg}}
 .grid.all .p.feat .info{flex:1;padding:6px 8px 0 0;justify-content:center}
-.grid.all .p.feat .info h3{font:700 clamp(28px,2.6vw,40px) PJPixel;letter-spacing:.02em}
+.grid.all .p.feat .info h3{font:400 clamp(16px,1.7vw,24px) 'Press Start 2P',monospace;line-height:1.4;letter-spacing:0;font-synthesis:none}
 .grid.all .p.feat .desc{font-size:16.5px}
 .grid.all .p.feat .tech{margin-top:4px;padding-bottom:22px}
 .empty{display:none;text-align:center;padding:60px 20px;border:1px dashed #223b84;border-radius:20px;color:var(--mut)}.empty.on{display:block}
@@ -485,7 +485,7 @@ nav a:hover{color:var(--g)}nav a:hover::after{transform:scaleX(.6)}nav a.on{colo
 .cb{position:relative;overflow:hidden;margin-top:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px 30px;border-radius:20px;background:linear-gradient(100deg,rgba(57,255,106,.12),rgba(34,211,238,.08));border:1px solid rgba(57,255,106,.4);animation:rise .8s 1s cubic-bezier(.2,.8,.2,1) backwards}
 .cb::before{content:"";position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.1),transparent);animation:sw 5s linear infinite}
 @keyframes sw{from{translate:-120% 0}to{translate:450% 0}}
-.cb h2{font:700 28px PJPixel;letter-spacing:.03em}.cb p{color:var(--mut);margin-top:4px}
+.cb h2{font:400 clamp(13px,1.6vw,18px)/1.5 'Press Start 2P',monospace;font-synthesis:none;letter-spacing:0}.cb p{color:var(--mut);margin-top:4px}
 .cb .cta{background:var(--g);color:#04210f;position:relative}.cb .cta:hover{background:#6dff92;box-shadow:0 0 34px rgba(57,255,106,.6)}
 /* drawer */
 #dr{position:fixed;inset:0;z-index:1000;pointer-events:none}
