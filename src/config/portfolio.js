@@ -176,6 +176,18 @@ export const projects = [
     tags: ['Networking'],
     repo: 'https://github.com/sanjay-purty/IP_Address', live: null, image: null,
   },
+  {
+    id: 'soical-meet',
+    name: '-Soical-Meet-',
+    kind: 'JavaScript · Public repository',
+    short: 'A public JavaScript repository. Open GitHub for the project code and details.',
+    details: [
+      'Public JavaScript project by Sanjay Purty.',
+      'Open the GitHub repository to explore its code and documentation.',
+    ],
+    tags: ['JavaScript'],
+    repo: 'https://github.com/sanjay-purty/-Soical-Meet-', live: null, image: '/soical-meet-cover.svg',
+  },
 ]
 
 export const journey = [
