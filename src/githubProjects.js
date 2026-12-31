@@ -73,12 +73,14 @@ function addToHomeProjects(repos) {
 }
 
 let reposPromise
+const mountedRoots = new WeakSet()
 async function start() {
   const grid = document.querySelector('#ppGrid')
   const legacyGrid = document.querySelector('#grid')
   const homeGrid = document.querySelector('#projGrid')
   const root = grid || legacyGrid || homeGrid
-  if (!root) return
+  if (!root || mountedRoots.has(root)) return
+  mountedRoots.add(root)
   try {
     reposPromise ||= fetchPublicRepos()
     const publicRepos = await reposPromise
