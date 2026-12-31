@@ -23,6 +23,11 @@ export function getUnlistedRepos(repos, listedProjects) {
   return repos.filter((repo) => !listed.has(cleanRepoUrl(repo.html_url)))
 }
 
+export function getReposNotRendered(repos, grid) {
+  const rendered = new Set([...grid.querySelectorAll('a[href]')].map((link) => cleanRepoUrl(link.href)))
+  return repos.filter((repo) => !rendered.has(cleanRepoUrl(repo.html_url)))
+}
+
 export function repoCover(repo) {
   const title = String(repo.name || 'GitHub project').slice(0, 36)
   const language = String(repo.language || 'Public repository').slice(0, 28)

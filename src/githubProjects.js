@@ -1,5 +1,5 @@
 import { projects } from './config/portfolio.js'
-import { escapeHtml, fetchPublicRepos, getUnlistedRepos, repoCategory, repoCover } from './lib/githubRepos.js'
+import { escapeHtml, fetchPublicRepos, getReposNotRendered, getUnlistedRepos, repoCategory, repoCover } from './lib/githubRepos.js'
 
 const languageLabels = (repo) => [repo.language, ...(repo.topics || []).slice(0, 3)].filter(Boolean)
 
@@ -85,7 +85,7 @@ async function start() {
   try {
     reposPromise ||= fetchPublicRepos()
     const publicRepos = await reposPromise
-    const newRepos = getUnlistedRepos(publicRepos, projects)
+    const newRepos = grid ? getReposNotRendered(publicRepos, grid) : getUnlistedRepos(publicRepos, projects)
     if (grid || legacyGrid) addToProjectsPage(newRepos)
     else addToHomeProjects(newRepos)
   } catch (error) {
