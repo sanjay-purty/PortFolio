@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ExternalLink, X } from 'lucide-react'
 import { projects, social } from '../config/portfolio'
+import { fetchPublicRepos, getUnlistedRepos, repoCover } from '../lib/githubRepos'
 import { TechIcon, GithubGlyph } from '../lib/icons'
 import { Button, Reveal, Section } from './ui'
 
 const hues = [150, 190, 265, 35, 215]
 
 function Cover({ p, i, big }) {
-  if (p.image) return <img src={p.image} alt={`${p.name} screenshot`} loading="lazy" className="h-full w-full object-cover" />
+  if (p.image) return <img src={p.image} alt={`${p.name} project cover`} loading="lazy" className="h-full w-full object-cover" />
   const h = hues[i % hues.length]
   return (
     <div className="relative h-full w-full overflow-hidden bg-ink" style={{ backgroundImage: `radial-gradient(circle at 25% 20%, hsl(${h} 80% 30% / .6), transparent 55%)` }}>
@@ -65,6 +66,26 @@ function Modal({ p, i, onClose }) {
 
 export default function Projects() {
   const [open, setOpen] = useState(null)
+  const [githubRepos, setGithubRepos] = useState([])
+  useEffect(() => {
+    let active = true
+    fetchPublicRepos()
+      .then((repos) => { if (active) setGithubRepos(getUnlistedRepos(repos, projects)) })
+      .catch((error) => console.warn('Could not load public GitHub repositories.', error))
+    return () => { active = false }
+  }, [])
+  const liveProjects = githubRepos.map((repo) => ({
+    id: `github-${repo.id}`,
+    name: repo.name,
+    kind: 'Public GitHub repository',
+    short: repo.description || 'Public repository on GitHub. Open the repository to explore its files and documentation.',
+    details: [repo.description || 'Public repository on GitHub.', 'This project is listed automatically from Sanjay Purty’s public GitHub repositories.'],
+    tags: [repo.language, ...(repo.topics || []).slice(0, 3)].filter(Boolean),
+    repo: repo.html_url,
+    live: repo.homepage || null,
+    image: repoCover(repo),
+  }))
+  const allProjects = [...projects, ...liveProjects]
   return (
     <Section id="projects" eyebrow="Project Stories" title="Real products. Real stacks.">
       <div className="grid gap-5 md:grid-cols-2">
@@ -87,8 +108,27 @@ export default function Projects() {
             </article>
           </Reveal>
         ))}
+        {liveProjects.map((p, i) => (
+          <Reveal key={p.id} delay={(i % 2) * 0.08}>
+            <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-black/10 bg-white transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_30px_80px_-30px_rgba(0,0,0,0.35)]">
+              <a href={p.repo} target="_blank" rel="noopener noreferrer" aria-label={`Open ${p.name} repository on GitHub`} className="block aspect-[16/9] overflow-hidden text-left">
+                <Cover p={p} i={projects.length + i} />
+              </a>
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <p className="font-mono text-[11px] uppercase tracking-widest text-emerald-700">{p.kind}</p>
+                <h3 className="display mt-2 text-3xl">{p.name}</h3>
+                <p className="mt-2 flex-1 text-zinc-600">{p.short}</p>
+                <div className="mt-5 flex flex-wrap gap-2">{p.tags.map((tag) => <span key={tag} className="rounded-full border border-black/10 px-3 py-1 text-xs text-zinc-700">{tag}</span>)}</div>
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+                  <Links p={p} light />
+                  <button onClick={() => setOpen(projects.length + i)} className="text-sm text-zinc-500 underline-offset-4 hover:text-black hover:underline">Details →</button>
+                </div>
+              </div>
+            </article>
+          </Reveal>
+        ))}
       </div>
-      <AnimatePresence>{open !== null && <Modal p={projects[open]} i={open} onClose={() => setOpen(null)} />}</AnimatePresence>
+      <AnimatePresence>{open !== null && <Modal p={allProjects[open]} i={open} onClose={() => setOpen(null)} />}</AnimatePresence>
     </Section>
   )
 }

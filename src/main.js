@@ -1,4 +1,5 @@
 import './header.css'
+import './githubProjects.js'
 import { start } from './router.js'
 
 // Navbar behaviour (mounted once, never re-created)

@@ -126,9 +126,20 @@ export const projects = [
       'Inquiry workflows for visitors.',
     ],
     tags: ['React.js', 'Tailwind CSS', 'Node.js'],
-    repo: null, live: null, image: null,
+    repo: 'https://github.com/sanjay-purty/TravelAdda', live: null, image: null,
   },
   {
+    id: 'ekart',
+    name: 'e-Kart',
+    kind: 'Web app · E-commerce',
+    short: 'An e-commerce project. Visit the repository for its implementation details.',
+    details: [
+      'E-commerce project by Sanjay Purty.',
+      'Open the GitHub repository to explore the code and project details.',
+    ],
+    tags: ['E-commerce'],
+    repo: 'https://github.com/sanjay-purty/e-Kart', live: null, image: '/ekart-cover.svg',
+  },  {
     id: 'mockmate',
     name: 'MockMate',
     kind: 'MERN · AI interview preparation',
@@ -139,7 +150,7 @@ export const projects = [
       'Structured feedback on role-specific technical questions.',
     ],
     tags: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
-    repo: null, live: null, image: null,
+    repo: 'https://github.com/riyaghosh-tech/Meet-Sphere', live: null, image: null,
   },
   {
     id: 'school-management',
@@ -151,7 +162,7 @@ export const projects = [
       'Normalized MySQL tables with server-side PHP validation to streamline administrative workflows and data retrieval.',
     ],
     tags: ['PHP', 'MySQL', 'HTML5', 'CSS3', 'JavaScript'],
-    repo: null, live: null, image: null,
+    repo: 'https://github.com/sanjay-purty/college-management', live: null, image: null,
   },
   {
     id: 'network-transfer',
@@ -163,7 +174,7 @@ export const projects = [
       'Technology stack: to be added by Sanjay.',
     ],
     tags: ['Networking'],
-    repo: null, live: null, image: null,
+    repo: 'https://github.com/sanjay-purty/IP_Address', live: null, image: null,
   },
 ]
 

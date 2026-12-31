@@ -38,7 +38,7 @@ const projBlock = out.match(PROJ)[0]   // keep this page's own images; strip the
 let projects = stripImgs(out.replace(TREE, '').replace(PROJ, '@@PROJ@@')).replace('@@PROJ@@', () => projBlock)
   .replace(/<title>[^<]*<\/title>/, '<title>Projects — Sanjay Purty</title>')
   .replace(/<meta name="description"[^>]*>/, '<meta name="description" content="Projects by Sanjay Purty — web, mobile and networking projects.">')
-  .replace('</head>', '<style>.hero,.stack,main>.row,main>.cta,#contact{display:none!important}main{padding-top:0}</style>\n</head>')
+  .replace('</head>', '<style>.hero,.stack,.ppbanner,.techstrip,#rkt,main>.row,main>.cta,#contact{display:none!important}main{padding-top:0}</style>\n</head>')
 for (const id of ['home', 'journey', 'contact']) projects = projects.split('href="#' + id + '"').join('href="index.html#' + id + '"')
 projects = projects.replace('</body>', "<script>spy.disconnect();document.querySelectorAll('[data-nav]').forEach(function(a){a.classList.toggle('on',a.dataset.nav==='projects')});</script>\n</body>")
 fs.writeFileSync(new URL('../projects.html', import.meta.url), projects)

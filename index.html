@@ -506,20 +506,23 @@ const PROJECTS = [
     tags:['Flutter','Dart','Supabase','REST APIs'], repo:null, live:null,
     points:['Upcoming mobile application (BSafeLinkR) being built in Flutter and Dart.','Parent and driver modules.','End-to-end authentication and real-time data sync backed by Supabase.'] },
   { name:'TravelAdda', sub:'Travel Web App', icon:'plane', kind:'Web app · travel booking & itineraries',
-    tags:['React.js','Tailwind CSS','Node.js'], repo:null, live:null,
+    tags:['React.js','Tailwind CSS','Node.js'], repo:'https://github.com/sanjay-purty/TravelAdda', live:null,
     points:['Responsive travel discovery and booking interface.','Destination filtering and package comparison.','Inquiry workflows for visitors.'] },
   { name:'MockMate', sub:'Interview Prep Platform', icon:'chat', kind:'MERN · mock interview platform',
-    tags:['React.js','Node.js','Express.js','MongoDB'], repo:null, live:null,
+    tags:['React.js','Node.js','Express.js','MongoDB'], repo:'https://github.com/riyaghosh-tech/Meet-Sphere', live:null,
     points:['Full-stack app for practising role-specific technical questions.','REST APIs for sessions, authentication and performance history.','Structured feedback after each session.'] },
   { name:'School Management System', sub:'PHP & MySQL Portal', icon:'school', kind:'Web portal · PHP & MySQL',
-    tags:['PHP','MySQL','HTML5','CSS3','JavaScript'], repo:null, live:null,
+    tags:['PHP','MySQL','HTML5','CSS3','JavaScript'], repo:'https://github.com/sanjay-purty/college-management', live:null,
     points:['Role-based portal for admissions, attendance, fee tracking and schedules.','Normalized MySQL tables with server-side PHP validation.'] },
   { name:'Network Data Transfer', sub:'Networking Project', icon:'net', kind:'Networking project',
-    tags:['Networking'], repo:null, live:null,
+    tags:['Networking'], repo:'https://github.com/sanjay-purty/IP_Address', live:null,
     points:['Demonstrates data transfer between computers using IP addresses.','Technology stack: to be added.'] },
+  { name:'e-Kart', sub:'E-commerce Project', icon:'code', kind:'Web app · e-commerce',
+    tags:['E-commerce'], repo:'https://github.com/sanjay-purty/e-Kart', live:null,
+    points:['E-commerce project by Sanjay Purty.','Open the GitHub repository to explore the code and project details.'] },
 ];
 const JOURNEY = ['Started with HTML & CSS','Learned JavaScript','Explored PHP & MySQL','React.js & the MERN stack','Started Flutter development','Building full-stack projects'];
-const STATS = [['Projects',5,'code'],['Technologies',18,'star'],['Work roles',2,'bars']];
+const STATS = [['Projects',6,'code'],['Technologies',18,'star'],['Work roles',2,'bars']];
 /* ============================================================================================= */
 
 const $ = (s,r=document)=>r.querySelector(s)||document.createElement('div');   // missing element (section lives on another page) -> harmless detached div
@@ -644,6 +647,7 @@ const useText = n => n ? `Used in ${n} project${n>1?'s':''}` : 'On my resume';
     { cat:'web',    desc:'A full-stack mock interview platform where candidates practise role-specific technical questions and get structured feedback.' },
     { cat:'web',    desc:'A role-based web portal for student admissions, attendance records, fee tracking and academic schedules.' },
     { cat:'net',    desc:'A practical networking project that demonstrates data transfer between computers using IP addresses.' },
+    { cat:'web',    desc:'An e-commerce project by Sanjay Purty. Open the repository for implementation details.' },
   ];
   const CAT = { mobile:['MOBILE APP','#35e0ff'], web:['WEB APP','#ffa63d'], net:['NETWORKING','#b77bff'] };
   const ghGlyph = (ICONS.find(i=>i.title==='GitHub')||{}).path || '';
@@ -690,8 +694,9 @@ const useText = n => n ? `Used in ${n} project${n>1?'s':''}` : 'On my resume';
      <g class="fl"><rect x="226" y="26" width="214" height="124" rx="11" fill="#10184a" stroke="#ffa63d" stroke-width="2.500"/><rect x="226" y="26" width="214" height="22" rx="11" fill="#1c2670"/><path d="M242 37h60" stroke="#ffd27a" stroke-width="4" stroke-linecap="round"/>
        ${[0,1,2,3].map(i=>`<g><rect x="240" y="${58+i*22}" width="80" height="10" rx="4" fill="#26397f"/><rect x="330" y="${58+i*22}" width="40" height="10" rx="4" fill="#26397f"/><circle cx="398" cy="${63+i*22}" r="8" fill="${i===2?'#ffa63d':'#39ff6a'}"/><path d="M394 ${63+i*22}l3 3 5-6" stroke="#06361a" stroke-width="2.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`).join('')}</g>`,
   ];
+  SC.push(`<ellipse cx="240" cy="154" rx="150" ry="12" fill="#000" opacity=".28"/><path d="M146 60h188l18 102H128z" fill="url(#gGreen)"/><path d="M186 60V42a54 54 0 01108 0v18" fill="none" stroke="#d7ffe5" stroke-width="11" stroke-linecap="round"/><rect x="164" y="92" width="152" height="11" rx="5" fill="#06361a" opacity=".6"/><circle cx="190" cy="80" r="6" fill="#06361a"/><circle cx="290" cy="80" r="6" fill="#06361a"/><rect x="82" y="34" width="78" height="52" rx="7" fill="#10184a" stroke="#39ff6a" stroke-width="2"/><path d="M94 48h45M94 59h32M94 70h38" stroke="#8cf3ff" stroke-width="4" stroke-linecap="round"/><circle cx="348" cy="44" r="18" fill="#ffc83d"/><path d="M348 33v22M337 44h22" stroke="#06361a" stroke-width="4" stroke-linecap="round"/>`);
   const art = i => { const im = document.querySelector('#pp3d img[data-i="'+i+'"]'); return im ? `<img class="p3d" src="${im.src}" alt="">` : scene(i); };
-  const scene = i => `<svg class="scene" viewBox="0 0 480 176" aria-hidden="true">${SC[[0,1,3,4,2][i]]}</svg>`;
+  const scene = i => `<svg class="scene" viewBox="0 0 480 176" aria-hidden="true">${SC[[0,1,3,4,2,5][i]]}</svg>`;
   grid.innerHTML = PROJECTS.map((p,i)=>{ const m=META[i], [lab,col]=CAT[m.cat];
     return `<article class="pcard" data-cat="${m.cat}" style="--cc:${col}">
       <span class="pill-cat">${lab}</span>

@@ -13,6 +13,10 @@ A personal portfolio for **Sanjay Purty**, a BCA student and full-stack and Flut
 - `netlify/functions/contact.mjs` — Netlify implementation of the contact endpoint.
 - `public/` — portrait, resume, experience documents, and assets.
 
+## GitHub project sync
+
+The portfolio fetches Sanjay's repositories from the public GitHub API when a project page loads. Public repositories that do not already have a hand-written project card are added automatically; private repositories are not returned by this public endpoint. Each new repository gets a generated SVG cover based on its name, description, and primary language. No GitHub token or redeploy is needed when a public repository is created. The browser needs access to GitHub's API for the live list to load; existing project cards remain visible if the API is unavailable.
+
 ## Requirements
 
 - Node.js 20.19+ or 22.12+ (required by Vite 8)
