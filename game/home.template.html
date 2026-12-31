@@ -446,16 +446,7 @@ dialog .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
       <button class="on" data-f="all"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>All</button><button data-f="web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M2.500 12h19M12 2.500c3 3 3 16 0 19M12 2.500c-3 3-3 16 0 19"/></svg>Web Apps</button><button data-f="mobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/></svg>Mobile Apps</button><button data-f="net"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.500" y="3" width="7" height="5" rx="1"/><rect x="14.500" y="3" width="7" height="5" rx="1"/><rect x="8.500" y="16" width="7" height="5" rx="1"/><path d="M6 8v3h12V8M12 11v5"/></svg>Networking</button>
       <span class="count" id="ppCount" aria-live="polite"></span>
     </div>
-    <div class="ppgrid" id="ppGrid">
-      <article class="pcard" data-cat="web" style="--cc:#ffa63d">
-        <span class="pill-cat">WEB APP</span>
-        <div class="pimg"><img class="p3d" src="/soical-meet-cover.svg" alt="Generated cover for -Soical-Meet-"></div>
-        <h3>-Soical-Meet-</h3><div class="psub">JavaScript Project</div>
-        <p class="pdesc">A public JavaScript project by Sanjay Purty. Open GitHub for project details.</p>
-        <div class="ptags"><span>JavaScript</span></div>
-        <div class="pact"><a class="gh" href="https://github.com/sanjay-purty/-Soical-Meet-" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
-      </article>
-    </div>
+    <div class="ppgrid" id="ppGrid"></div>
     <figure class="techstrip"><img src="data:image/webp;base64,__PP3D_T__" alt="Technologies used: React, Flutter, JavaScript, Node.js, MongoDB, MySQL, PHP and Tailwind CSS" loading="lazy"></figure>
     <div id="pp3d" hidden><img data-i="0" alt="" src="data:image/webp;base64,__PP3D_0__"><img data-i="1" alt="" src="data:image/webp;base64,__PP3D_1__"><img data-i="2" alt="" src="data:image/webp;base64,__PP3D_2__"><img data-i="3" alt="" src="data:image/webp;base64,__PP3D_3__"><img data-i="4" alt="" src="data:image/webp;base64,__PP3D_4__"></div>
   </section><!--PROJ:END-->
@@ -561,9 +552,9 @@ const SKILLS = [
 ];
 /* repo/live stay null until the real URL exists — the modal then says so honestly */
 const PROJECTS = [
-  { name:'BSafeLink', sub:'Safety & Transport App', icon:'shield', kind:'Mobile · upcoming project',
-    tags:['Flutter','Dart','Supabase','REST APIs'], repo:null, live:null,
-    points:['Upcoming mobile application (BSafeLinkR) being built in Flutter and Dart.','Parent and driver modules.','End-to-end authentication and real-time data sync backed by Supabase.'] },
+  { name:'BSafeLinkR', sub:'Safety & Transport App', icon:'shield', kind:'Mobile · live production app',
+    tags:['Flutter','Dart','Supabase','REST APIs'], repo:null, live:'https://www.theani.me/work/bsafelink',
+    points:['Live production mobile application built in Flutter and Dart.','Parent and driver modules.','End-to-end authentication and real-time data sync backed by Supabase.'] },
   { name:'TravelAdda', sub:'Travel Web App', icon:'plane', kind:'Web app · travel booking & itineraries',
     tags:['React.js','Tailwind CSS','Node.js'], repo:'https://github.com/sanjay-purty/TravelAdda', live:null,
     points:['Responsive travel discovery and booking interface.','Destination filtering and package comparison.','Inquiry workflows for visitors.'] },
@@ -579,11 +570,9 @@ const PROJECTS = [
   { name:'e-Kart', sub:'E-commerce Project', icon:'code', kind:'Web app · e-commerce',
     tags:['E-commerce'], repo:'https://github.com/sanjay-purty/e-Kart', live:null,
     points:['E-commerce project by Sanjay Purty.','Open the GitHub repository to explore the code and project details.'] },
-  { name:'-Soical-Meet-', sub:'JavaScript Project', icon:'chat', kind:'JavaScript · public repository',
-    tags:['JavaScript'], repo:'https://github.com/sanjay-purty/-Soical-Meet-', live:null,
-    points:['Public JavaScript project by Sanjay Purty.','Open the GitHub repository to explore its code and documentation.'] },];
+];
 const JOURNEY = ['Started with HTML & CSS','Learned JavaScript','Explored PHP & MySQL','React.js & the MERN stack','Started Flutter development','Building full-stack projects'];
-const STATS = [['Projects',7,'code'],['Technologies',18,'star'],['Work roles',2,'bars']];
+const STATS = [['Projects',6,'code'],['Technologies',18,'star'],['Work roles',2,'bars']];
 /* ============================================================================================= */
 
 const $ = (s,r=document)=>r.querySelector(s)||document.createElement('div');   // missing element (section lives on another page) -> harmless detached div
@@ -710,7 +699,7 @@ const useText = n => n ? `Used in ${n} project${n>1?'s':''}` : 'On my resume';
     { cat:'net',    desc:'A practical networking project that demonstrates data transfer between computers using IP addresses.' },
     { cat:'web',    desc:'An e-commerce project by Sanjay Purty. Open the repository for implementation details.' },
   
-    { cat:'web',    desc:'A public JavaScript project by Sanjay Purty. Open GitHub for project details.' },];
+];
   const CAT = { mobile:['MOBILE APP','#35e0ff'], web:['WEB APP','#ffa63d'], net:['NETWORKING','#b77bff'] };
   const ghGlyph = (ICONS.find(i=>i.title==='GitHub')||{}).path || '';
   /* ---- illustrated 3D-style scenes for the project cards (inline SVG, 480x176) ---- */
@@ -758,7 +747,7 @@ const useText = n => n ? `Used in ${n} project${n>1?'s':''}` : 'On my resume';
   ];
   SC.push(`<ellipse cx="240" cy="154" rx="150" ry="12" fill="#000" opacity=".28"/><path d="M146 60h188l18 102H128z" fill="url(#gGreen)"/><path d="M186 60V42a54 54 0 01108 0v18" fill="none" stroke="#d7ffe5" stroke-width="11" stroke-linecap="round"/><rect x="164" y="92" width="152" height="11" rx="5" fill="#06361a" opacity=".6"/><circle cx="190" cy="80" r="6" fill="#06361a"/><circle cx="290" cy="80" r="6" fill="#06361a"/><rect x="82" y="34" width="78" height="52" rx="7" fill="#10184a" stroke="#39ff6a" stroke-width="2"/><path d="M94 48h45M94 59h32M94 70h38" stroke="#8cf3ff" stroke-width="4" stroke-linecap="round"/><circle cx="348" cy="44" r="18" fill="#ffc83d"/><path d="M348 33v22M337 44h22" stroke="#06361a" stroke-width="4" stroke-linecap="round"/>`);
   const art = i => { const im = document.querySelector('#pp3d img[data-i="'+i+'"]'); return im ? `<img class="p3d" src="${im.src}" alt="">` : scene(i); };
-  const scene = i => `<svg class="scene" viewBox="0 0 480 176" aria-hidden="true">${SC[[0,1,3,4,2,5,3][i]]}</svg>`;
+  const scene = i => `<svg class="scene" viewBox="0 0 480 176" aria-hidden="true">${SC[[0,1,3,4,2,5][i]]}</svg>`;
   grid.innerHTML = PROJECTS.map((p,i)=>{ const m=META[i], [lab,col]=CAT[m.cat];
     return `<article class="pcard" data-cat="${m.cat}" style="--cc:${col}">
       <span class="pill-cat">${lab}</span>

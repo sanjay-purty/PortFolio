@@ -103,7 +103,7 @@ export const marquee = ['React.js', 'JavaScript', 'Node.js', 'Express.js', 'Mong
 export const projects = [
   {
     id: 'bsafelink',
-    name: 'BSafeLink',
+    name: 'BSafeLinkR',
     kind: 'Mobile · Live production app',
     short: 'A Flutter-based safety and transportation application with parent and driver modules.',
     details: [
@@ -113,7 +113,7 @@ export const projects = [
       'Built and maintained during the full-stack role at TechCoder Software Pvt. Ltd.',
     ],
     tags: ['Flutter', 'Dart', 'Supabase', 'REST APIs'],
-    repo: null, live: null, image: null,
+    repo: null, live: 'https://www.theani.me/work/bsafelink', image: null,
   },
   {
     id: 'travel-adda',
@@ -175,18 +175,6 @@ export const projects = [
     ],
     tags: ['Networking'],
     repo: 'https://github.com/sanjay-purty/IP_Address', live: null, image: null,
-  },
-  {
-    id: 'soical-meet',
-    name: '-Soical-Meet-',
-    kind: 'JavaScript · Public repository',
-    short: 'A public JavaScript repository. Open GitHub for the project code and details.',
-    details: [
-      'Public JavaScript project by Sanjay Purty.',
-      'Open the GitHub repository to explore its code and documentation.',
-    ],
-    tags: ['JavaScript'],
-    repo: 'https://github.com/sanjay-purty/-Soical-Meet-', live: null, image: '/soical-meet-cover.svg',
   },
 ]
 
